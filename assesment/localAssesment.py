@@ -124,4 +124,3 @@ if __name__ == "__main__":
 
     filtered_logs_json = json.load(open('filtered_logs.json','r'))
     assert_logs(filtered_logs_json , assessment_instruction_file)
-

@@ -54,8 +54,9 @@ def construct_log_json(log_text):
     return LOG
 
 def extract_latest_chromeDriverLogs():
-    with open('chromedriver.log', 'r') as file:
-        log_text = file.read()
+     log_file_path = find_latest_log_file()
+    with open(log_file_path, "rb") as file:
+     log_text = file.read().decode("utf-8", errors="ignore")
     return construct_log_json(log_text)
 
 class logProvider():
@@ -147,4 +148,3 @@ if __name__ == "__main__":
     filtered_logs = extract_latest_chromeDriverLogs()
     print("Logs saved to: filtered_logs.json")
     assert_logs(filtered_logs , assessment_instruction_file)
-
